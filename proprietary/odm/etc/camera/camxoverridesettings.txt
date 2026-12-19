@@ -184,5 +184,8 @@ is3rdVideoCallSupported=TRUE
 #Exposure Compensation in MCTF
 enableECinMCTFProcessing=FALSE
 
+# halBufferCacheMax
+halBufferCacheMax=8
+
 #eis3 set Frame delay
 EISv3FrameDelay=20

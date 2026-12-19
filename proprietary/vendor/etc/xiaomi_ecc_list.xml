@@ -691,7 +691,6 @@
     <EccEntry Ecc="129" Category="0" Condition="2" Plmn = "510 28" /> 
 
     <!-- Add for Indonesia Indosat operator -->
-    <!-- modify for Indonesia XL operator 110 cate to 1 jira:AURORA-26812-->
     <EccEntry Ecc="110" Category="1" Condition="1" Plmn = "510 01" />
     <EccEntry Ecc="113" Category="0" Condition="1" Plmn = "510 01" />
     <EccEntry Ecc="118" Category="0" Condition="1" Plmn = "510 01" />
@@ -711,12 +710,13 @@
     <EccEntry Ecc="119" Category="0" Condition="2" Plmn = "510 21" />
 
     <!-- Add for Indonesia Three operator -->
-    <EccEntry Ecc="110" Category="1" Condition="1" Plmn = "510 89" />
-    <EccEntry Ecc="113" Category="0" Condition="1" Plmn = "510 89" />
-    <EccEntry Ecc="118" Category="0" Condition="1" Plmn = "510 89" />
-    <EccEntry Ecc="123" Category="0" Condition="2" Plmn = "510 89" />
-    <EccEntry Ecc="115" Category="0" Condition="1" Plmn = "510 89" />
+    <EccEntry Ecc="110" Category="1" Condition="3" Plmn = "510 89" />
+    <EccEntry Ecc="112" Category="2" Condition="3" Plmn = "510 89" />
+    <EccEntry Ecc="113" Category="0" Condition="3" Plmn = "510 89" />
+    <EccEntry Ecc="118" Category="0" Condition="3" Plmn = "510 89" />
+    <EccEntry Ecc="115" Category="0" Condition="2" Plmn = "510 89" />
     <EccEntry Ecc="119" Category="0" Condition="2" Plmn = "510 89" />
+    <EccEntry Ecc="123" Category="0" Condition="2" Plmn = "510 89" />
 
 
     <!-- Add for Indonesia xl operator -->

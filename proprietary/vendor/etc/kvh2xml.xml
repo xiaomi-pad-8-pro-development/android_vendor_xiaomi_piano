@@ -162,6 +162,7 @@
       <VALUE val="0xac000900" name="DevicePP_Rx_Upmix" enumValue="DEVICEPP_RX_UPMIX"/>
       <VALUE val="0xac000a00" name="Audio_Capi_Load" enumValue="AUDIO_CAPI_LOAD"/>
       <VALUE val="0xac000b00" name="Audio_MIPLAY_3CH" enumValue="DEVICEPP_RX_Audio_MIPLAY_3CH"/>
+      <VALUE val="0xac000700" name="Audio_MIPLAY_CTS" enumValue="DEVICEPP_RX_AUDIO_MIPLAY_CTS"/>
     </KEY>
     <KEY name="DevicePP_Tx" id="0xad000000" enumValue="DEVICEPP_TX" enumName="Key_Values_DevicePP_Tx" description="Tx Device Post/Pre Processing Chain">
       <VALUE val="0xad000001" name="Fluence_FFECNS" enumValue="DEVICEPP_TX_FLUENCE_FFECNS" description="Used in NLPI use-cases for VUI, ACD, SENSOR_PCM_DATA and#[

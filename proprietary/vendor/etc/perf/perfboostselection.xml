@@ -38,36 +38,28 @@
             Resources="0x40C00000, 0x1, 0x40800000, 2227, 0x40800200, 2246, 0x41848000, 0x127A78,
                        0x41844000, 0x127A78, 0x42C10000, 0x1, 0x43488000, 0x47B760,
                        0x42834000, 1, 0x4100C000, 0x3, 0x42C50000, 0x3FF, 0x42C54000, 0x400,
-                       0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FC30000, 0x3f, 0x5FC34000, 0x3f, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist=""/>
+                       0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FC30000, 0x3f, 0x5FC34000, 0x3f, 0x5FCC0000, 0"/>
 
         <Config
             Id="0x00001081" Type="1" Enable="true" Timeout="2000" Target="sun" Temp="40000"
             Resources="0x40C00000, 0x1, 0x40800000, 2227, 0x40800200, 2246, 0x41848000, 0x127A78,
                        0x41844000, 0x127A78, 0x42C10000, 0x1, 0x43488000, 0x47B760,
                        0x42834000, 1, 0x4100C000, 0x3, 0x42C50000, 0x3FF, 0x42C54000, 0x400,
-                       0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FC30000, 0x3f, 0x5FC34000, 0x3f, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist=""/>
+                       0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FC30000, 0x3f, 0x5FC34000, 0x3f, 0x5FCC0000, 0"/>
 
         <Config
             Id="0x00001081" Type="1" Enable="true" Timeout="2000" Target="sun" Temp="44000"
             Resources="0x40C00000, 0x1, 0x40800000, 1996, 0x40800200, 2246, 0x41848000, 0x127A78,
                        0x41844000, 0x127A78, 0x42C10000, 0x1, 0x43488000, 0x47B760,
                        0x42834000, 1, 0x4100C000, 0x3, 0x42C50000, 0x3FF, 0x42C54000, 0x400,
-                       0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FC30000, 0x3f, 0x5FC34000, 0x3f, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist=""/>
+                       0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FC30000, 0x3f, 0x5FC34000, 0x3f, 0x5FCC0000, 0"/>
 
         <Config
             Id="0x00001081" Type="1" Enable="true" Timeout="2000" Target="sun" Temp="48000"
             Resources="0x40C00000, 0x1, 0x40800000, 1552, 0x40800200, 1401, 0x41848000, 0x127A78,
                        0x41844000, 0x127A78, 0x42C10000, 0x1, 0x43488000, 0x47B760,
                        0x42834000, 1, 0x4100C000, 0x3, 0x42C50000, 0x3FF, 0x42C54000, 0x400,
-                       0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FC30000, 0x3f, 0x5FC34000, 0x3f, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist=""/>
+                       0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FC30000, 0x3f, 0x5FC34000, 0x3f, 0x5FCC0000, 0"/>
 
         <!-- SCHEDBOOST resource opcode, value-->
         <!-- CPUBOOST_MIN_FREQ BIG Core resource opcode, value-->
@@ -76,12 +68,16 @@
         <!-- MPCTLV3_GPU_MAX_POWER_LEVEL resource opcode, value-->
         <!-- MPCTLV3_SCHED_MIGT_EXCLUSIVE_ENABLE -->
         <!-- Type="2", main launch of 2sec -->
+        <!-- Selection 命中的应用走定制参数;未命中的应用走空默认(不 boost) -->
         <Config
             Id="0x00001081" Type="2" Enable="true" Timeout="10000" Target="sun"
-            Resources=""
-            ResourcesCust="0x40C00000, 0x2, 0x40800000, 1536, 0x40800200, 1632, 0x4281C000, 2000, 0X42808000, 0x2"
-            Applist="com.tencent.mm, com.ss.android.article.news,  com.taobao.taobao, com.sina.weibo, com.smile.gifmaker, com.ss.android.ugc.aweme,
+            Resources="">
+            <Selection
+                Timeout="10000"
+                Resources="0x40C00000, 0x2, 0x40800000, 1536, 0x40800200, 1632, 0x4281C000, 2000, 0X42808000, 0x2"
+                Applist="com.tencent.mm, com.ss.android.article.news,  com.taobao.taobao, com.sina.weibo, com.smile.gifmaker, com.ss.android.ugc.aweme,
 	    com.kuaishou.nebula, com.ss.android.ugc.aweme.lite, com.ss.android.article.lite"/>
+        </Config>
 
 
         <!--app resume boost-->
@@ -99,70 +95,71 @@
             <!-- MPCTLV3_GPU_MAX_POWER_LEVEL resource opcode, value-->
             <!-- MPCTLV3_SCHED_MIGT_EXCLUSIVE_ENABLE -->
             <!-- Type="1", app resume of 400ms -->
+            <!-- 默认表给非相机应用;相机通过空 Selection 单独打成不 boost -->
 
         <Config
             Id="0x00001082" Type="1" Enable="true" Timeout="800" Target="sun" Temp="25000"
             Resources="0x40C00000, 0x1, 0x40800000, 2227, 0x40800200, 2246, 0x41848000, 0x127A78,
                        0x41844000, 0x127A78, 0x42C10000, 0x1, 0x43488000, 0x47B760,
-                       0x4281C000, 2000, 0x4100C000, 0x3, 0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist="com.android.camera"/>
+                       0x4281C000, 2000, 0x4100C000, 0x3, 0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FCC0000, 0">
+            <Selection
+                Resources=""
+                Applist="com.android.camera"/>
+        </Config>
 
         <Config
             Id="0x00001082" Type="1" Enable="true" Timeout="800" Target="sun" Temp="40000"
             Resources="0x40C00000, 0x1, 0x40800000, 2227, 0x40800200, 2246, 0x41848000, 0x127A78,
                        0x41844000, 0x127A78, 0x42C10000, 0x1, 0x43488000, 0x47B760,
-                       0x4281C000, 2000, 0x4100C000, 0x3, 0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist="com.android.camera"/>
+                       0x4281C000, 2000, 0x4100C000, 0x3, 0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FCC0000, 0">
+            <Selection
+                Resources=""
+                Applist="com.android.camera"/>
+        </Config>
 
         <Config
             Id="0x00001082" Type="1" Enable="true" Timeout="800" Target="sun" Temp="44000"
             Resources="0x40C00000, 0x1, 0x40800000, 1996, 0x40800200, 2246, 0x41848000, 0x127A78,
                        0x41844000, 0x127A78, 0x42C10000, 0x1, 0x43488000, 0x47B760,
-                       0x4281C000, 2000, 0x4100C000, 0x3, 0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist="com.android.camera"/>
+                       0x4281C000, 2000, 0x4100C000, 0x3, 0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FCC0000, 0">
+            <Selection
+                Resources=""
+                Applist="com.android.camera"/>
+        </Config>
 
         <Config
             Id="0x00001082" Type="1" Enable="true" Timeout="800" Target="sun" Temp="48000"
             Resources="0x40C00000, 0x1, 0x40800000, 1996, 0x40800200, 2246, 0x41848000, 0x127A78,
                        0x41844000, 0x127A78, 0x42C10000, 0x1, 0x43488000, 0x47B760,
-                       0x4281C000, 2000, 0x4100C000, 0x3, 0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist="com.android.camera"/>
+                       0x4281C000, 2000, 0x4100C000, 0x3, 0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FCC0000, 0">
+            <Selection
+                Resources=""
+                Applist="com.android.camera"/>
+        </Config>
 
         <Config
             Id="0x00001082" Type="2" Enable="true" Timeout="800" Target="sun" Temp="25000"
             Resources="0x40C00000, 0x1, 0x40800000, 2227, 0x40800200, 2246, 0x41848000, 0x127A78,
                        0x41844000, 0x127A78, 0x42C10000, 0x1, 0x43488000, 0x47B760,
-                       0x4281C000, 2000, 0x4100C000, 0x3, 0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist=""/>
+                       0x4281C000, 2000, 0x4100C000, 0x3, 0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FCC0000, 0"/>
 
         <Config
             Id="0x00001082" Type="2" Enable="true" Timeout="800" Target="sun" Temp="40000"
             Resources="0x40C00000, 0x1, 0x40800000, 2227, 0x40800200, 2246, 0x41848000, 0x127A78,
                        0x41844000, 0x127A78, 0x42C10000, 0x1, 0x43488000, 0x47B760,
-                       0x4281C000, 2000, 0x4100C000, 0x3, 0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist=""/>
+                       0x4281C000, 2000, 0x4100C000, 0x3, 0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FCC0000, 0"/>
 
         <Config
             Id="0x00001082" Type="2" Enable="true" Timeout="800" Target="sun" Temp="44000"
             Resources="0x40C00000, 0x1, 0x40800000, 1996, 0x40800200, 2246, 0x41848000, 0x127A78,
                        0x41844000, 0x127A78, 0x42C10000, 0x1, 0x43488000, 0x47B760,
-                       0x4281C000, 2000, 0x4100C000, 0x3, 0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist=""/>
+                       0x4281C000, 2000, 0x4100C000, 0x3, 0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FCC0000, 0"/>
 
         <Config
             Id="0x00001082" Type="2" Enable="true" Timeout="800" Target="sun" Temp="48000"
             Resources="0x40C00000, 0x1, 0x40800000, 1996, 0x40800200, 2246, 0x41848000, 0x127A78,
                        0x41844000, 0x127A78, 0x42C10000, 0x1, 0x43488000, 0x47B760,
-                       0x4281C000, 2000, 0x4100C000, 0x3, 0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist=""/>
+                       0x4281C000, 2000, 0x4100C000, 0x3, 0x5FC00000, 0x3f, 0X42804000, 9, 0X42808000, 0x2, 0x5FCC0000, 0"/>
 
         <!--Activity lauch boost-->
             <!-- SCHEDBOOST resource opcode, value-->
@@ -187,9 +184,7 @@
                        0x41848000, 0x127A78, 0x41844000, 0x127A78,
                        0x42C10000, 0x1, 0x43488000, 0x48A5A8,
                        0x42834000, 1, 0x4100C000, 0x3, 0x40C80000, 0x0,
-                       0x42C50000, 0x3FF, 0x42C54000, 0x400, 0X42808000, 0x2, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist=""/>
+                       0x42C50000, 0x3FF, 0x42C54000, 0x400, 0X42808000, 0x2, 0x5FCC0000, 0"/>
 
         <Config
             Id="0x00001081" Type="10" Enable="true" Timeout="600" Target="sun" Temp="40000"
@@ -197,9 +192,7 @@
                        0x41848000, 0x127A78, 0x41844000, 0x127A78,
                        0x42C10000, 0x1, 0x43488000, 0x48A5A8,
                        0x42834000, 1, 0x4100C000, 0x3, 0x40C80000, 0x0,
-                       0x42C50000, 0x3FF, 0x42C54000, 0x400, 0X42808000, 0x2, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist=""/>
+                       0x42C50000, 0x3FF, 0x42C54000, 0x400, 0X42808000, 0x2, 0x5FCC0000, 0"/>
 
         <Config
             Id="0x00001081" Type="10" Enable="true" Timeout="600" Target="sun" Temp="44000"
@@ -207,9 +200,7 @@
                        0x41848000, 0x127A78, 0x41844000, 0x127A78,
                        0x42C10000, 0x1, 0x43488000, 0x48A5A8,
                        0x42834000, 1, 0x4100C000, 0x3, 0x40C80000, 0x0,
-                       0x42C50000, 0x3FF, 0x42C54000, 0x400, 0X42808000, 0x2, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist=""/>
+                       0x42C50000, 0x3FF, 0x42C54000, 0x400, 0X42808000, 0x2, 0x5FCC0000, 0"/>
 
         <Config
             Id="0x00001081" Type="10" Enable="true" Timeout="600" Target="sun" Temp="48000"
@@ -217,9 +208,7 @@
                        0x41848000, 0x127A78, 0x41844000, 0x127A78,
                        0x42C10000, 0x1, 0x43488000, 0x48A5A8,
                        0x42834000, 1, 0x4100C000, 0x3, 0x40C80000, 0x0,
-                       0x42C50000, 0x3FF, 0x42C54000, 0x400, 0X42808000, 0x2, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist=""/>
+                       0x42C50000, 0x3FF, 0x42C54000, 0x400, 0X42808000, 0x2, 0x5FCC0000, 0"/>
 
         <!--Animation boost -->
         <!-- CPUBOOST_MIN_FREQ BIG Core resource opcode, value-->
@@ -229,28 +218,19 @@
         <!-- MPCTLV3_SCHED_MIGT_EXCLUSIVE_ENABLE -->
         <Config
             Id="0x00001083" Enable="true" Timeout="400" Target="sun" Temp="25000"
-            Resources="0x40800000, 2227, 0x40800200, 2246, 0x5FC00000, 0x3f, 0X42808000, 0x2, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist=""/>
+            Resources="0x40800000, 2227, 0x40800200, 2246, 0x5FC00000, 0x3f, 0X42808000, 0x2, 0x5FCC0000, 0"/>
 
         <Config
             Id="0x00001083" Enable="true" Timeout="400" Target="sun" Temp="40000"
-            Resources="0x40800000, 2227, 0x40800200, 2246, 0x5FC00000, 0x3f, 0X42808000, 0x2, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist=""/>
+            Resources="0x40800000, 2227, 0x40800200, 2246, 0x5FC00000, 0x3f, 0X42808000, 0x2, 0x5FCC0000, 0"/>
 
         <Config
             Id="0x00001083" Enable="true" Timeout="400" Target="sun" Temp="44000"
-            Resources="0x40800000, 1996, 0x40800200, 2246, 0x5FC00000, 0x3f, 0X42808000, 0x2, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist=""/>
+            Resources="0x40800000, 1996, 0x40800200, 2246, 0x5FC00000, 0x3f, 0X42808000, 0x2, 0x5FCC0000, 0"/>
 
         <Config
             Id="0x00001083" Enable="true" Timeout="400" Target="sun" Temp="48000"
-            Resources="0x40800000, 1552, 0x40800200, 1401, 0x5FC00000, 0x3f, 0X42808000, 0x2, 0x5FCC0000, 0"
-            ResourcesCust=""
-            Applist=""/>
+            Resources="0x40800000, 1552, 0x40800200, 1401, 0x5FC00000, 0x3f, 0X42808000, 0x2, 0x5FCC0000, 0"/>
 
     </PerfBoost>
 </BoostConfigs>
-

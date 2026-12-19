@@ -21360,32 +21360,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libqsh_ble_pb",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libqsh_ble_pb.so",
-            ],
-            shared_libs: [
-                "libprotobuf-cpp-lite-21.12-vendorcompat",
-                "libsnsapi",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libqshcamera",
     owner: "xiaomi",
     strip: {
@@ -23675,37 +23649,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libtiantongpal",
-    owner: "xiaomi",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libtiantongpal.so",
-            ],
-            shared_libs: [
-                "libaudioroute",
-                "libaudioutils",
-                "libcutils",
-                "libbase",
-                "libexpat",
-                "liblog",
-                "libar-pal",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libtime_genoff",
     owner: "xiaomi",
     strip: {
@@ -25247,9 +25190,12 @@ cc_prebuilt_library_shared {
                 "liblog",
                 "libcutils",
                 "libbinder_ndk",
-                "vendor.xiaomi.hardware.mediaeventgatherservice-V1-ndk",
                 "libbinder",
+                "vendor.xiaomi.hardware.mediaeventgatherservice-V1-ndk",
                 "libutils",
+                "libtinyxmlQ",
+                "libmisight",
+                "libjsoncpp",
                 "libc++",
                 "libc",
                 "libm",
@@ -34210,9 +34156,8 @@ cc_prebuilt_library_shared {
                 "libEseUtils",
                 "android.hardware.secure_element-V1-ndk",
                 "vendor.xiaomi.hardware.idmanager-V1-ndk",
-                "libkeymasterutils",
-                "libkeymasterdeviceutils",
-                "libqtikeymaster4",
+                "android.hardware.security.keymint-V3-ndk",
+                "libvendorsupport",
                 "libc++",
                 "libc",
                 "libm",
@@ -35841,10 +35786,10 @@ prebuilt_rfsa {
 }
 
 prebuilt_apex {
-    name: "com.google.android.widevine.nonupdatable",
+    name: "com.google.android.widevine.lazy",
     owner: "xiaomi",
-    src: "proprietary/vendor/apex/com.google.android.widevine.nonupdatable.apex",
-    filename: "com.google.android.widevine.nonupdatable.apex",
+    src: "proprietary/vendor/apex/com.google.android.widevine.lazy.apex",
+    filename: "com.google.android.widevine.lazy.apex",
     soc_specific: true,
 }
 
@@ -38515,78 +38460,6 @@ cc_prebuilt_binary {
             ],
             shared_libs: [
                 "libqrtr",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "qsap_dcfd",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/qsap_dcfd",
-            ],
-            shared_libs: [
-                "libDcfHalFramework",
-                "libDcfHalLogger",
-                "libqsh_ble_pb",
-                "libavservices_minijail",
-                "libcutils",
-                "libprotobuf-cpp-lite-21.12-vendorcompat",
-                "libjsoncpp",
-                "libqesdk2_0",
-                "liblog",
-                "libSensorsInterface",
-                "libsnsapi",
-                "libhardware_legacy",
-                "libbase",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "qsap_sensors",
-    owner: "xiaomi",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/qsap_sensors",
-            ],
-            shared_libs: [
-                "libprotobuf-cpp-lite-21.12-vendorcompat",
-                "liblog",
-                "libdiag",
-                "libsnsapi",
-                "libqsh",
-                "libsensorslog",
-                "libcutils",
-                "libqesdk2_0",
-                "libjsoncpp",
-                "libavservices_minijail",
-                "libsnsutils",
                 "libc++",
                 "libc",
                 "libm",

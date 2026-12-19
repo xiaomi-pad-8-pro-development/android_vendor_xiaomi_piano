@@ -43,7 +43,7 @@ on early-init
     setprop vendor.media.system.build_codename ${ro.build.version.release_or_codename}
 
 on post-fs-data
-    start qti-media
+    exec_start qti-media
     setprop ro.media.xml_variant.codecs ${vendor.media.target_variant}
     setprop ro.media.xml_variant.codecs_performance ${vendor.media.target_variant}
 
