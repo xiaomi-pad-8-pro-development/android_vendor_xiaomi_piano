@@ -10,7 +10,7 @@ on post-fs-data
 
 on boot
     chown system system /dev/xiaomi-touch
-    chmod 0666 /dev/xiaomi-touch
+    chmod 0660 /dev/xiaomi-touch
     chown system system /dev/xiaomi-touch-knock
     chmod 0664 /dev/xiaomi-touch-knock
     chown system system /dev/xiaomi-thp
@@ -127,11 +127,6 @@ service touchfeature-service /odm/bin/hw/vendor.xiaomi.hw.touchfeature-service
     ioprio rt 4
 
 
-service toucheventcheck /odm/bin/toucheventcheck
-    class main
-    user root
-    group system
-    oneshot
 
 service panel-info-sh /system/vendor/bin/sh /odm/etc/init.panel_info.sh
     class core

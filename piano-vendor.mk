@@ -2540,6 +2540,7 @@ PRODUCT_PACKAGES += \
     android.hardware.weaver \
     dvs-aidl-service \
     mfp-daemon \
+    misensor_camera \
     vendor.xiaomi.hardware.keyboardnanoapp_aidl-service \
     vendor.xiaomi.hw.touchfeature-service \
     idmanager \

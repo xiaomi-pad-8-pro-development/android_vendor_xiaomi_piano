@@ -39465,6 +39465,41 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
+    name: "misensor_camera",
+    owner: "xiaomi",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/odm/bin/hw/misensor_camera",
+            ],
+            shared_libs: [
+                "libbase",
+                "libbinder_ndk",
+                "libcamera2ndk_vendor",
+                "libcutils",
+                "liblog",
+                "libmediandk",
+                "libnativewindow",
+                "libui",
+                "libutils",
+                "vendor.xiaomi.sensor.camera-V1-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    relative_install_path: "hw",
+    device_specific: true,
+}
+
+cc_prebuilt_binary {
     name: "vendor.xiaomi.hardware.keyboardnanoapp_aidl-service",
     owner: "xiaomi",
     target: {
